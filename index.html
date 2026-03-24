@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Рамазан Назмиев — CV</title>
+  <style>
+    /* ─── FONT SIZE CONTROL ────────────────────────────────────────
+   Менять только --base-fs. Всё остальное масштабируется.
+   Рекомендуемый диапазон для A4: 9px – 10.5px
+─────────────────────────────────────────────────────────────── */
+    :root {
+      --base-fs: 12px;
+
+      --fs-name: calc(var(--base-fs) * 2.15);
+      --fs-title: calc(var(--base-fs) * 1.15);
+      --fs-loc: calc(var(--base-fs) * 1.0);
+      --fs-lsec: calc(var(--base-fs) * 0.95);
+      --fs-contact: calc(var(--base-fs) * 0.87);
+      --fs-skill: calc(var(--base-fs) * 0.93);
+      --fs-body: calc(var(--base-fs) * 0.95);
+      --fs-bullet: calc(var(--base-fs) * 0.93);
+      --fs-stack: calc(var(--base-fs) * 0.87);
+      --fs-rsec: calc(var(--base-fs) * 1.12);
+      --fs-bname: calc(var(--base-fs) * 1.00);
+      --fs-year: calc(var(--base-fs) * 0.87);
+      --fs-tag: calc(var(--base-fs) * 0.87);
+
+      --accent: #2B7A9E;
+      --dark: #323131;
+      --gray: #555;
+      --lgray: #888;
+      --bg-left: #F2F6F9;
+      --left-w: 220px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: #c0c0c0;
+      display: flex;
+      justify-content: center;
+      padding: 30px 0 44px;
+      min-height: 100vh;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .page {
+      width: 210mm;
+      min-height: 297mm;
+      background: #fff;
+      display: flex;
+      box-shadow: 0 4px 28px rgba(0, 0, 0, .20);
+    }
+
+    /* ═══ LEFT ═══ */
+    .left {
+      width: var(--left-w);
+      min-width: var(--left-w);
+      background: var(--bg-left);
+      padding: 22px 15px 22px 35px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .l-name {
+      font-size: var(--fs-name);
+      font-weight: 700;
+      color: var(--dark);
+      line-height: 1.1;
+      margin-bottom: 5px;
+    }
+
+    .l-jobtitle {
+      font-size: var(--fs-title);
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 3px;
+    }
+
+    .l-location {
+      font-size: var(--fs-loc);
+      color: var(--gray);
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      margin-bottom: 15px;
+    }
+
+    .l-location svg {
+      width: 10px;
+      height: 10px;
+      fill: var(--gray);
+      flex-shrink: 0;
+    }
+
+    .l-sec {
+      font-size: var(--fs-lsec);
+      font-weight: 700;
+      color: var(--accent);
+      margin-top: 13px;
+      margin-bottom: 3px;
+    }
+
+    .l-rule {
+      height: 1px;
+      background: var(--accent);
+      opacity: .45;
+      margin-bottom: 7px;
+    }
+
+    .l-contact {
+      font-size: var(--fs-contact);
+      color: var(--gray);
+      display: flex;
+      align-items: flex-start;
+      gap: 7px;
+      margin-bottom: 6px;
+      line-height: 1.4;
+    }
+
+    .l-contact svg {
+      width: 11px;
+      height: 11px;
+      fill: var(--accent);
+      flex-shrink: 0;
+      margin-top: 1px;
+      opacity: .8;
+    }
+
+    .l-contact a {
+      color: var(--gray);
+      text-decoration: none;
+    }
+
+    .l-edu-uni {
+      font-size: var(--fs-skill);
+      font-weight: 700;
+      color: var(--dark);
+      line-height: 1.4;
+    }
+
+    .l-edu-spec {
+      font-size: var(--fs-contact);
+      color: var(--gray);
+      line-height: 1.4;
+      margin-top: 2px;
+    }
+
+    .l-edu-gpa {
+      font-size: var(--fs-contact);
+      color: var(--accent);
+      font-weight: 600;
+      margin-top: 3px;
+    }
+
+    .l-skill {
+      font-size: var(--fs-skill);
+      color: #444;
+      display: flex;
+      gap: 5px;
+      margin-bottom: 3px;
+      line-height: 1.45;
+    }
+
+    .l-skill::before {
+      content: "▪";
+      color: var(--accent);
+      flex-shrink: 0;
+      font-size: var(--fs-skill);
+    }
+
+    /* ═══ RIGHT ═══ */
+    .right {
+      flex: 1;
+      padding: 22px 35px 22px 17px;
+      overflow: hidden;
+    }
+
+    .r-sec {
+      font-size: var(--fs-rsec);
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 3px;
+    }
+
+    .r-rule {
+      height: 1px;
+      background: var(--accent);
+      opacity: .4;
+      margin-bottom: 9px;
+    }
+
+    .r-about {
+      font-size: var(--fs-body);
+      color: var(--dark);
+      line-height: 1.4;
+      margin-bottom: 13px;
+    }
+
+    .block {
+      margin-bottom: 10px;
+    }
+
+    .block-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 4px;
+      margin-bottom: 1px;
+      flex-wrap: wrap;
+    }
+
+    .block-name {
+      font-size: var(--fs-bname);
+      font-weight: 700;
+      color: var(--dark);
+    }
+
+    .block-name a {
+      color: var(--dark);
+      text-decoration: underline;
+      text-decoration-color: var(--accent);
+      text-underline-offset: 2px;
+    }
+
+    .block-role {
+      font-size: var(--fs-body);
+      font-weight: 400;
+      color: var(--gray);
+    }
+
+    .block-year {
+      font-size: var(--fs-year);
+      color: var(--lgray);
+      white-space: nowrap;
+      margin-left: auto;
+    }
+
+    .block-stack {
+      font-size: var(--fs-stack);
+      color: var(--accent);
+      font-style: italic;
+      margin-bottom: 3px;
+      /* margin-top: 3px; */
+    }
+
+    .block-tag {
+      font-size: var(--fs-tag);
+      font-weight: 700;
+      font-style: italic;
+      color: var(--dark);
+      margin-bottom: 3px;
+      line-height: 1.4;
+    }
+
+    .block ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .block ul li {
+      font-size: var(--fs-bullet);
+      color: var(--dark);
+      line-height: 1.52;
+      padding-left: 11px;
+      position: relative;
+      margin-bottom: 2px;
+    }
+
+    .block ul li::before {
+      content: "▪";
+      color: var(--accent);
+      position: absolute;
+      left: 0;
+      top: 1px;
+      font-size: var(--fs-bullet);
+    }
+
+    @media print {
+      body {
+        background: none;
+        padding: 0;
+      }
+
+      .page {
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="page">
+
+    <!-- ══════════ LEFT ══════════ -->
+    <div class="left">
+
+      <div class="l-name">РАМАЗАН<br>НАЗМИЕВ</div>
+      <div class="l-jobtitle">Go-бэкенд разработчик</div>
+      <div class="l-location">
+        <svg viewBox="0 0 24 24">
+          <path
+            d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5S10.62 6.5 12 6.5s2.5 1.12 2.5 2.5S13.38 11.5 12 11.5z" />
+        </svg>
+        Россия, Казань
+      </div>
+
+      <div class="l-sec">Контакты</div>
+      <div class="l-rule"></div>
+      <div class="l-contact">
+        <svg viewBox="0 0 24 24">
+          <path
+            d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z" />
+        </svg>
+        +7 (917) 393-66-80
+      </div>
+      <div class="l-contact">
+        <svg viewBox="0 0 24 24">
+          <path
+            d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" />
+        </svg>
+        ramazanatzuf10@gmail.com
+      </div>
+      <div class="l-contact">
+        <svg viewBox="0 0 24 24"
+          style="width:11px;height:11px;fill:var(--accent);flex-shrink:0;margin-top:1px;opacity:.8;">
+          <path
+            d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z" />
+        </svg>
+        <a href="https://t.me/ssstaticmethod">@ssstaticmethod</a>
+      </div>
+      <div class="l-contact">
+        <svg viewBox="0 0 24 24">
+          <path
+            d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z" />
+        </svg>
+        <a href="https://github.com/blxxdclxud">github.com/blxxdclxud</a>
+      </div>
+
+      <div class="l-sec">Образование</div>
+      <div class="l-rule"></div>
+      <div class="l-edu-uni">Университет Иннополис</div>
+      <div class="l-edu-spec">Информатика и вычислительная техника</div>
+      <div class="l-edu-gpa">2023–2027 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Ср. балл = 4.73</div>
+      <br>
+      <div class="l-sec">Hard Skills</div>
+      <div class="l-rule"></div>
+      <div class="l-skill">Проектирование архитектуры микросервисов</div>
+      <div class="l-skill">Разработка распределенных систем</div>
+      <div class="l-skill">Go, Websocket, RabbitMQ</div>
+      <div class="l-skill">PostgreSQL, Redis, MongoDB</div>
+      <div class="l-skill">REST API, gRPC</div>
+      <div class="l-skill">Docker, Git, CI/CD, Grafana, Prometheus</div>
+
+      <div class="l-sec">Soft Skills</div>
+      <div class="l-rule"></div>
+      <div class="l-skill">Инициативность</div>
+      <div class="l-skill">Адаптивность</div>
+      <div class="l-skill">Гибкость</div>
+      <div class="l-skill">Умение работать в команде</div>
+      <div class="l-skill">Умение договариваться</div>
+
+    </div>
+
+    <!-- ══════════ RIGHT ══════════ -->
+    <div class="right">
+
+      <div class="r-sec">О себе</div>
+      <div class="r-rule"></div>
+      <div class="r-about">Go backend-разработчик с опытом в real-time сервисах, микросервисной архитектуре и прикладных
+        backend-проектах. Участвовал в командной разработке, самостоятельно проектировал и реализовывал real-time
+        сервисы на Go, работал с WebSocket, RabbitMQ, Redis и PostgreSQL. <br>Умею эффективно работать в команде и
+        договариваться, быстро включаюсь в новые проекты и технологии.</div>
+
+      <div class="r-sec">Опыт работы</div>
+      <div class="r-rule"></div>
+
+      <div class="block">
+        <div class="block-header">
+          <span class="block-name"><a href="https://github.com/blxxdclxud/li-acc">Li Accounting</a> <span
+              class="block-role">/ Backend разработчик</span></span>
+          <span class="block-year">ноябрь 2025 - наст. вр.<div class=""></div></span>
+        </div>
+        <div class="block-stack">Go · PostgreSQL · Docker · SMTP</div>
+        <div class="block-tag">Разработка по заказу, принят в эксплуатацию.<br>Инструмент автоматизации для школьного
+          бух. учета.</div>
+        <ul>
+          <li>Автоматизировал цикл формирования и рассылки квитанций — система генерирует PDF за 6.7 мс, и рассылает 5
+            писем/сек.</li>
+          <li>Реализовал конкурентную рассылку на goroutine pool + rate limiter — устойчивый throughput 5 писем/сек при
+            SMTP RTT 200 мс.</li>
+          <li>Добавил SMTP-ретраи с exponential backoff и IMAP-хранение — сервис переживает временные сбои без потери
+            квитанций.</li>
+          <li>Покрыл бизнес-логику unit-тестами на 62%, слой репозитория на 85% с интеграционными тестами на реальной
+            БД.</li>
+        </ul>
+      </div>
+
+      <div class="r-sec">Проекты</div>
+      <div class="r-rule"></div>
+
+      <div class="block">
+        <div class="block-header">
+          <span class="block-name"><a href="https://github.com/blxxdclxud/try-it">TRY.IT</a> <span class="block-role">/
+              Платформа для интерактивных викторин</span></span>
+          <span class="block-year">2025</span>
+        </div>
+        <div class="block-stack">Go · WebSocket · RabbitMQ · Redis · Docker</div>
+        <ul>
+          <li>Реализовал WebSocket-сервер на Go — верифицировал 0 утечек горутин на 2000 одновременных подключениях.
+          </li>
+          <li>Построил pipeline RabbitMQ — Redis Pub/Sub — WebSocket: <i>p99</i> = 12 мс при 1000 одновременных игроков,
+            100% доставка.</li>
+          <li>Реализовал горизонтальное масштабирование через Redis Pub/Sub fan-out — 300/300 клиентов на 3 инстансах
+            получили broadcast.</li>
+          <li>Реализовал автовосстановление RabbitMQ-консьюмеров после обрыва — снапшот сессий до реконнекта,
+            восстановление всех консьюмеров после, exponential backoff.</li>
+        </ul>
+      </div>
+      <br>
+      <div class="block">
+        <div class="block-header">
+          <span class="block-name"><a href="https://github.com/blxxdclxud/PR-reviewers-assigner-avito">PR Reviewers
+              Assignment Service</a> <span class="block-role">/ Тестовое задание Авито</span></span>
+          <span class="block-year">2025</span>
+        </div>
+        <div class="block-stack">Go · PostgreSQL · Docker · REST API</div>
+        <ul>
+          <li>Оптимизировал запросы в PostgreSQL — <i>p99</i> снизился с 206 мс до 39 мс, пропускная способность выросла
+            с 85 до 1547 RPS.</li>
+          <li>Устранил гонку при параллельном переназначении — 0 дедлоков и ошибок при 10 одновременных запросах к одним
+            строкам.</li>
+          <li>Спроектировал REST API на Go с write-эндпоинтами — 891 RPS при <i>p95</i> &lt; 27 мс, 100% успешность под
+            нагрузочным тестом.</li>
+          <li>Покрыл unit-тестами бизнес-логику на 85%, слой репозиториев на 70%; написал E2E-тесты на реальной БД.</li>
+        </ul>
+      </div>
+      <br>
+      <div class="block">
+        <div class="block-header">
+          <span class="block-name"><a href="https://github.com/blxxdclxud/distributed-job-scheduler">Distributed job
+              scheduler</a> <span class="block-role">/ Сервис распределённого выполнения задач с воркерами</span></span>
+          <span class="block-year">2025</span>
+        </div>
+        <div class="block-stack">Go · RabbitMQ · Prometheus · Grafana</div>
+        <ul>
+          <li>Реализовал приоритетный планировщик задач с трёхуровневой очередью High/Mid/Low — пропускная способность
+            ~3.1M задач/сек, детерминированный порядок вытеснения.</li>
+          <li>Спроектировал round-robin диспетчер воркеров с latency назначения 363 ns и дисбалансом нагрузки ≤1 задачи
+            на воркер.</li>
+          <li>Верифицировал потокобезопасность очереди: 100 горутин конкурентно записывают задачи — 0 гонок.</li>
+          <li>Настроил асинхронный pipeline через RabbitMQ — независимое горизонтальное масштабирование планировщика и
+            воркеров без блокировки продюсера.</li>
+        </ul>
+      </div>
+
+
+    </div>
+  </div>
+</body>
+
+</html>
