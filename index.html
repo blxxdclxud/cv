@@ -358,6 +358,7 @@
       <div class="l-skill">PostgreSQL, Redis, MongoDB</div>
       <div class="l-skill">REST API, gRPC</div>
       <div class="l-skill">Docker, Git, CI/CD, Grafana, Prometheus</div>
+      <div class="l-skill">Linux, сетевые протоколы</div>
 
       <div class="l-sec">Soft Skills</div>
       <div class="l-rule"></div>
@@ -385,18 +386,19 @@
       <div class="block">
         <div class="block-header">
           <span class="block-name"><a href="https://github.com/blxxdclxud/li-acc">Li Accounting</a> <span
-              class="block-role">/ Backend разработчик</span></span>
+              class="block-role">/ Фриланс / Backend разработчик</span></span>
           <span class="block-year">ноябрь 2025 - наст. вр.<div class=""></div></span>
         </div>
         <div class="block-stack">Go · PostgreSQL · Docker · SMTP</div>
         <div class="block-tag">Разработка по заказу, принят в эксплуатацию.<br>Инструмент автоматизации для школьного
           бух. учета.</div>
         <ul>
-          <li>Автоматизировал цикл формирования и рассылки квитанций — система генерирует PDF за 6.7 мс, и рассылает 5
+          <li>Автоматизировал цикл формирования и рассылки квитанций — система генерирует PDF за 7 мс, и рассылает 5
             писем/сек.</li>
-          <li>Реализовал конкурентную рассылку на goroutine pool + rate limiter — устойчивый throughput 5 писем/сек при
-            SMTP RTT 200 мс.</li>
-          <li>Добавил SMTP-ретраи с exponential backoff и IMAP-хранение — сервис переживает временные сбои без потери
+          <li>Реализовал конкурентную рассылку с ограничителем частоты отправок — добился устойчивой пропускной
+            способности 5 писем/сек.</li>
+          <li>Добавил SMTP-ретраи с экспоненциальной задержкой и IMAP-хранение — сервис переживает временные сбои без
+            потери
             квитанций.</li>
           <li>Покрыл бизнес-логику unit-тестами на 62%, слой репозитория на 85% с интеграционными тестами на реальной
             БД.</li>
@@ -416,28 +418,29 @@
         <ul>
           <li>Реализовал WebSocket-сервер на Go — верифицировал 0 утечек горутин на 2000 одновременных подключениях.
           </li>
-          <li>Построил pipeline RabbitMQ — Redis Pub/Sub — WebSocket: <i>p99</i> = 12 мс при 1000 одновременных игроков,
-            100% доставка.</li>
+          <li>Построил pipeline RabbitMQ — Redis Pub/Sub — WebSocket, добился <i>p99</i> = 12 мс при 1000 одновременных
+            игроков,
+            100% доставка без потерь.</li>
           <li>Реализовал горизонтальное масштабирование через Redis Pub/Sub fan-out — 300/300 клиентов на 3 инстансах
             получили broadcast.</li>
           <li>Реализовал автовосстановление RabbitMQ-консьюмеров после обрыва — снапшот сессий до реконнекта,
-            восстановление всех консьюмеров после, exponential backoff.</li>
+            восстановление всех консьюмеров после, экспоненциальная задержка.</li>
         </ul>
       </div>
       <br>
       <div class="block">
         <div class="block-header">
           <span class="block-name"><a href="https://github.com/blxxdclxud/PR-reviewers-assigner-avito">PR Reviewers
-              Assignment Service</a> <span class="block-role">/ Тестовое задание Авито</span></span>
+              Assignment Service</a> <span class="block-role">/ Сервис автоназначения ревьюеров</span></span>
           <span class="block-year">2025</span>
         </div>
         <div class="block-stack">Go · PostgreSQL · Docker · REST API</div>
         <ul>
-          <li>Оптимизировал запросы в PostgreSQL — <i>p99</i> снизился с 206 мс до 39 мс, пропускная способность выросла
-            с 85 до 1547 RPS.</li>
+          <li>Оптимизировал запросы в PostgreSQL — <i>p99</i> снизился с 200 мс до 40 мс, пропускная способность выросла
+            с 80 до 1600 RPS.</li>
           <li>Устранил гонку при параллельном переназначении — 0 дедлоков и ошибок при 10 одновременных запросах к одним
             строкам.</li>
-          <li>Спроектировал REST API на Go с write-эндпоинтами — 891 RPS при <i>p95</i> &lt; 27 мс, 100% успешность под
+          <li>Спроектировал REST API на Go с write-эндпоинтами — 900 RPS при <i>p95</i> &lt; 30 мс, 100% успешность под
             нагрузочным тестом.</li>
           <li>Покрыл unit-тестами бизнес-логику на 85%, слой репозиториев на 70%; написал E2E-тесты на реальной БД.</li>
         </ul>
@@ -453,7 +456,8 @@
         <ul>
           <li>Реализовал приоритетный планировщик задач с трёхуровневой очередью High/Mid/Low — пропускная способность
             ~3.1M задач/сек, детерминированный порядок вытеснения.</li>
-          <li>Спроектировал round-robin диспетчер воркеров с latency назначения 363 ns и дисбалансом нагрузки ≤1 задачи
+          <li>Спроектировал round-robin диспетчер воркеров с задержкой назначения 360 ns и дисбалансом нагрузки ≤1
+            задачи
             на воркер.</li>
           <li>Верифицировал потокобезопасность очереди: 100 горутин конкурентно записывают задачи — 0 гонок.</li>
           <li>Настроил асинхронный pipeline через RabbitMQ — независимое горизонтальное масштабирование планировщика и
