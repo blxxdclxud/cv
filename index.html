@@ -283,6 +283,53 @@
       font-size: var(--fs-bullet);
     }
 
+    /* ─── строка секции со стажем справа ─── */
+    .r-sec-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .exp-tenure {
+      font-size: calc(var(--base-fs) * 1.0);
+      font-weight: 600;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    /* ─── под-проекты внутри одного места работы ─── */
+    .subproject {
+      margin-top: 9px;
+      padding-left: 11px;
+      border-left: 2px solid rgba(43, 122, 158, .38);
+    }
+
+    .subproject:first-of-type {
+      margin-top: 5px;
+    }
+
+    .sub-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 4px;
+      margin-bottom: 1px;
+      flex-wrap: wrap;
+    }
+
+    .sub-name {
+      font-size: var(--fs-bname);
+      font-weight: 700;
+      color: var(--dark);
+    }
+
+    .sub-desc {
+      font-size: var(--fs-body);
+      font-weight: 400;
+      color: var(--gray);
+    }
+
     @media print {
       body {
         background: none;
@@ -303,7 +350,7 @@
     <div class="left">
 
       <div class="l-name">РАМАЗАН<br>НАЗМИЕВ</div>
-      <div class="l-jobtitle">Go-бэкенд разработчик</div>
+      <div class="l-jobtitle">Go-backend разработчик</div>
       <div class="l-location">
         <svg viewBox="0 0 24 24">
           <path
@@ -355,10 +402,10 @@
       <div class="l-skill">Проектирование архитектуры микросервисов</div>
       <div class="l-skill">Разработка распределенных систем</div>
       <div class="l-skill">Go, Websocket, RabbitMQ</div>
-      <div class="l-skill">PostgreSQL, Redis, MongoDB</div>
+      <div class="l-skill">SQL, PostgreSQL, Redis, MongoDB</div>
       <div class="l-skill">REST API, gRPC</div>
       <div class="l-skill">Docker, Git, CI/CD, Grafana, Prometheus</div>
-      <div class="l-skill">Linux, сетевые протоколы</div>
+      <div class="l-skill">Unix, Linux, сетевые протоколы, TCP/IP</div>
 
       <div class="l-sec">Soft Skills</div>
       <div class="l-rule"></div>
@@ -376,33 +423,65 @@
       <div class="r-sec">О себе</div>
       <div class="r-rule"></div>
       <div class="r-about">Go backend-разработчик с опытом в real-time сервисах, микросервисной архитектуре и прикладных
-        backend-проектах. Участвовал в командной разработке, самостоятельно проектировал и реализовывал real-time
-        сервисы на Go, работал с WebSocket, RabbitMQ, Redis и PostgreSQL. <br>Умею эффективно работать в команде и
-        договариваться, быстро включаюсь в новые проекты и технологии.</div>
+        backend-проектах. Участвовал в командной разработке: работал с GitHub Flow, 
+        проходил code review, самостоятельно проектировал и реализовывал real-time
+        сервисы на Go, работал с WebSocket, RabbitMQ, Redis и PostgreSQL. <br>
+      Умею эффективно работать в команде и договариваться, быстро включаюсь в новые проекты и технологии.</div>
 
-      <div class="r-sec">Опыт работы</div>
+      <div class="r-sec-row">
+        <div class="r-sec">Опыт работы</div>
+        <div class="exp-tenure">стаж&nbsp;·&nbsp;6 мес.</div>
+      </div>
       <div class="r-rule"></div>
 
       <div class="block">
         <div class="block-header">
-          <span class="block-name"><a href="https://github.com/blxxdclxud/li-acc">Li Accounting</a> <span
-              class="block-role">/ Фриланс / Backend разработчик</span></span>
-          <span class="block-year">ноябрь 2025 - наст. вр.<div class=""></div></span>
+          <span class="block-name">TELEOFIS <span
+              class="block-role"> / Backend разработчик</span></span>
+          <span class="block-year">январь 2026 — наст. вр.</span>
         </div>
-        <div class="block-stack">Go · PostgreSQL · Docker · SMTP</div>
-        <div class="block-tag">Разработка по заказу, принят в эксплуатацию.<br>Инструмент автоматизации для школьного
-          бух. учета.</div>
-        <ul>
-          <li>Автоматизировал цикл формирования и рассылки квитанций — система генерирует PDF за 7 мс, и рассылает 5
-            писем/сек.</li>
-          <li>Реализовал конкурентную рассылку с ограничителем частоты отправок — добился устойчивой пропускной
-            способности 5 писем/сек.</li>
-          <li>Добавил SMTP-ретраи с экспоненциальной задержкой и IMAP-хранение — сервис переживает временные сбои без
-            потери
-            квитанций.</li>
-          <li>Покрыл бизнес-логику unit-тестами на 62%, слой репозитория на 85% с интеграционными тестами на реальной
-            БД.</li>
-        </ul>
+
+      
+
+        <!-- ── Проект 1 ── -->
+        <div class="subproject">
+          <div class="sub-head">
+            <span class="sub-name">Сервис квалификации заявок</span>
+            <!-- <span class="block-year">апр. 2026 &nbsp;—&nbsp; наст. вр.</span> -->
+          </div>
+          <div class="block-stack">Go · PostgreSQL · Redis Streams · Docker</div>
+          <ul>
+            <li>Спроектировал асинхронный конвейер на Go + Redis Streams — добился <i>p99</i> = 50 мс на приёме, 
+              тысячи заявок/день без деградации на всплесках.</li>
+            <li>Внедрил переиспользование единой канонической модели — снизил количество дорогих LLM-вызовов на 85%, 
+              latency обработки уменьшился в 3 раза.</li>
+            <li>Реализовал отказоустойчивый приём заявок, ретраи с backoff, 
+              деградация в ручную проверку — добился 0 потерь и дублей при сбоях LLM.</li>
+            <li>Обеспечил воспроизводимость и приватность — пин версий профиля/промпта (100% решений аудируемы), 
+              PII-минимизация, шифрование payload, RBAC.</li>
+          </ul>
+
+        </div>
+
+        <!-- ── Проект 2 ── -->
+        <div class="subproject">
+          <div class="sub-head">
+            <span class="sub-name">Автоматизация бух. учёта организаций</span>
+            <!-- <span class="block-year">янв. 2025&nbsp;—&nbsp; апр. 2026</span> -->
+          </div>
+          <div class="block-stack">Go · PostgreSQL · Docker · SMTP</div>
+          <ul>
+            <li>Автоматизировал цикл формирования и рассылки квитанций — система генерирует PDF за 7 мс, рассылает 5
+              писем/сек.</li>
+            <li>Реализовал конкурентную рассылку с ограничителем частоты отправок — добился устойчивой пропускной
+              способности 5 писем/сек.</li>
+            <li>Добавил SMTP-ретраи с экспоненциальной задержкой и IMAP-хранение — сервис переживает временные сбои без
+              потери квитанций.</li>
+            <li>Покрыл бизнес-логику unit-тестами на 62%, слой репозитория на 85% с интеграционными тестами на реальной
+              БД.</li>
+          </ul>
+        </div>
+
       </div>
 
       <div class="r-sec">Проекты</div>
@@ -446,7 +525,7 @@
         </ul>
       </div>
       <br>
-      <div class="block">
+      <!-- <div class="block">
         <div class="block-header">
           <span class="block-name"><a href="https://github.com/blxxdclxud/distributed-job-scheduler">Distributed job
               scheduler</a> <span class="block-role">/ Сервис распределённого выполнения задач с воркерами</span></span>
@@ -463,7 +542,7 @@
           <li>Настроил асинхронный pipeline через RabbitMQ — независимое горизонтальное масштабирование планировщика и
             воркеров без блокировки продюсера.</li>
         </ul>
-      </div>
+      </div> -->
 
 
     </div>
